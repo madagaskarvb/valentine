@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Question Page Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .test-section {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+    .test-result {
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 3px;
+    }
+    .pass {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .fail {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    h2 {
+      color: #333;
+    }
+    button {
+      margin: 10px 5px;
+      padding: 10px 20px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Question Page Functionality Tests</h1>
+  
+  <div class="test-section">
+    <h2>Test 1: DOM Structure</h2>
+    <div id="test1-results"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 2: Function Availability</h2>
+    <div id="test2-results"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 3: Viewport Constraint Logic</h2>
+    <div id="test3-results"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 4: Position Safety Check</h2>
+    <div id="test4-results"></div>
+  </div>
+
+  <div class="test-section">
+    <h2>Test 5: Manual Interactive Test</h2>
+    <p>Open <a href="index.html" target="_blank">index.html</a> in a new tab and verify:</p>
+    <ul>
+      <li>Question text displays correctly</li>
+      <li>Image loads (or fails gracefully)</li>
+      <li>Yes button navigates to success.html</li>
+      <li>No button moves away when you hover over it</li>
+      <li>No button stays within viewport boundaries</li>
+    </ul>
+  </div>
+
+  <script src="question.js"></script>
+  <script>
+    // Test 1: Check DOM structure in index.html
+    function test1_DOMStructure() {
+      const results = [];
+      
+      // We can't directly test index.html DOM from here, but we can verify the script loaded
+      results.push({
+        name: "question.js loaded successfully",
+        pass: typeof handleYesClick === 'function'
+      });
+      
+      return results;
+    }
+
+    // Test 2: Check function availability
+    function test2_FunctionAvailability() {
+      const results = [];
+      
+      results.push({
+        name: "handleYesClick function exists",
+        pass: typeof handleYesClick === 'function'
+      });
+      
+      results.push({
+        name: "handleImageError function exists",
+        pass: typeof handleImageError === 'function'
+      });
+      
+      results.push({
+        name: "handleNoHover function exists",
+        pass: typeof handleNoHover === 'function'
+      });
+      
+      results.push({
+        name: "getRandomPosition function exists",
+        pass: typeof getRandomPosition === 'function'
+      });
+      
+      results.push({
+        name: "isPositionSafe function exists",
+        pass: typeof isPositionSafe === 'function'
+      });
+      
+      results.push({
+        name: "constrainToViewport function exists",
+        pass: typeof constrainToViewport === 'function'
+      });
+      
+      return results;
+    }
+
+    // Test 3: Viewport constraint logic
+    function test3_ViewportConstraints() {
+      const results = [];
+      
+      // Test normal case
+      const pos1 = constrainToViewport(100, 100, 50, 30);
+      results.push({
+        name: "Normal position stays unchanged",
+        pass: pos1.x === 100 && pos1.y === 100
+      });
+      
+      // Test negative values
+      const pos2 = constrainToViewport(-50, -50, 50, 30);
+      results.push({
+        name: "Negative values clamped to minimum (VIEWPORT_PADDING)",
+        pass: pos2.x >= 0 && pos2.y >= 0
+      });
+      
+      // Test values beyond viewport
+      const viewportWidth = window.innerWidth;
+      const viewportHeight = window.innerHeight;
+      const pos3 = constrainToViewport(viewportWidth + 100, viewportHeight + 100, 50, 30);
+      results.push({
+        name: "Values beyond viewport clamped to maximum",
+        pass: pos3.x < viewportWidth && pos3.y < viewportHeight
+      });
+      
+      // Test that button stays within bounds
+      const buttonWidth = 150;
+      const buttonHeight = 60;
+      const pos4 = constrainToViewport(viewportWidth - 10, viewportHeight - 10, buttonWidth, buttonHeight);
+      results.push({
+        name: "Button right edge stays within viewport",
+        pass: pos4.x + buttonWidth <= viewportWidth
+      });
+      
+      results.push({
+        name: "Button bottom edge stays within viewport",
+        pass: pos4.y + buttonHeight <= viewportHeight
+      });
+      
+      return results;
+    }
+
+    // Test 4: Position safety check
+    function test4_PositionSafety() {
+      const results = [];
+      
+      // Test safe position (far from cursor)
+      const safe1 = isPositionSafe(0, 0, 200, 200, 150);
+      results.push({
+        name: "Position (0,0) is safe from cursor at (200,200) with min distance 150",
+        pass: safe1 === true
+      });
+      
+      // Test unsafe position (too close to cursor)
+      const safe2 = isPositionSafe(100, 100, 110, 110, 150);
+      results.push({
+        name: "Position (100,100) is NOT safe from cursor at (110,110) with min distance 150",
+        pass: safe2 === false
+      });
+      
+      // Test exact distance
+      const safe3 = isPositionSafe(0, 0, 150, 0, 150);
+      results.push({
+        name: "Position exactly at min distance is safe",
+        pass: safe3 === true
+      });
+      
+      // Test just under min distance
+      const safe4 = isPositionSafe(0, 0, 149, 0, 150);
+      results.push({
+        name: "Position just under min distance is NOT safe",
+        pass: safe4 === false
+      });
+      
+      return results;
+    }
+
+    // Display results
+    function displayResults(testId, results) {
+      const container = document.getElementById(testId);
+      container.innerHTML = '';
+      
+      results.forEach(result => {
+        const div = document.createElement('div');
+        div.className = `test-result ${result.pass ? 'pass' : 'fail'}`;
+        div.textContent = `${result.pass ? '✓' : '✗'} ${result.name}`;
+        container.appendChild(div);
+      });
+    }
+
+    // Run all tests
+    window.addEventListener('DOMContentLoaded', function() {
+      displayResults('test1-results', test1_DOMStructure());
+      displayResults('test2-results', test2_FunctionAvailability());
+      displayResults('test3-results', test3_ViewportConstraints());
+      displayResults('test4-results', test4_PositionSafety());
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Success.js</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1 class="celebration">Testing createHeart()</h1>
+    <div id="hearts-container"></div>
+    <button id="test-btn" style="position: fixed; top: 10px; left: 10px; z-index: 1000; padding: 10px;">
+      Create Heart
+    </button>
+  </div>
+  <script src="success.js"></script>
+  <script>
+    // Test the createHeart function
+    document.getElementById('test-btn').addEventListener('click', () => {
+      const heart = createHeart();
+      const container = document.getElementById('hearts-container');
+      container.appendChild(heart);
+      
+      // Log heart properties for verification
+      console.log('Heart created:', {
+        fontSize: heart.style.fontSize,
+        color: heart.style.color,
+        left: heart.style.left,
+        bottom: heart.style.bottom,
+        drift: heart.style.getPropertyValue('--drift'),
+        textContent: heart.textContent,
+        className: heart.className
+      });
+      
+      // Remove heart after animation completes (4s)
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    });
+    
+    // Auto-create a few hearts on load for visual verification
+    window.addEventListener('load', () => {
+      for (let i = 0; i < 5; i++) {
+        setTimeout(() => {
+          const heart = createHeart();
+          document.getElementById('hearts-container').appendChild(heart);
+          setTimeout(() => heart.remove(), 4000);
+        }, i * 500);
+      }
+    });
+  </script>
+</body>
+</html>

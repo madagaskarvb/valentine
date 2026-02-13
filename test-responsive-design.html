@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Responsive Design Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-container {
+      background: white;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .test-header {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .viewport-test {
+      border: 2px solid #ddd;
+      margin: 15px 0;
+      overflow: hidden;
+      position: relative;
+    }
+    .viewport-label {
+      background: #FF1493;
+      color: white;
+      padding: 5px 10px;
+      font-weight: bold;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      font-size: 12px;
+    }
+    iframe {
+      border: none;
+      display: block;
+    }
+    .test-result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+    .pass {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .fail {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    .test-details {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #666;
+    }
+    button {
+      background: #FF1493;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 10px 5px;
+    }
+    button:hover {
+      background: #FF006E;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-container">
+    <div class="test-header">📱 Responsive Design Test Suite</div>
+    <div class="info">
+      This test verifies the responsive behavior across mobile (320px), tablet (768px), and desktop (1024px) viewports.
+      Testing both Question Page and Success Page layouts.
+    </div>
+    <button onclick="runAllTests()">Run All Tests</button>
+    <button onclick="location.reload()">Reset</button>
+  </div>
+
+  <!-- Mobile Tests (320px) -->
+  <div class="test-container" id="mobile-container">
+    <div class="test-header">Mobile Viewport (320px)</div>
+    
+    <div class="viewport-test" style="width: 320px; height: 600px;">
+      <div class="viewport-label">Question Page - 320px</div>
+      <iframe id="mobile-question" src="index.html" width="320" height="600"></iframe>
+    </div>
+    
+    <div class="viewport-test" style="width: 320px; height: 600px;">
+      <div class="viewport-label">Success Page - 320px</div>
+      <iframe id="mobile-success" src="success.html" width="320" height="600"></iframe>
+    </div>
+    
+    <div id="mobile-results"></div>
+  </div>
+
+  <!-- Tablet Tests (768px) -->
+  <div class="test-container" id="tablet-container">
+    <div class="test-header">Tablet Viewport (768px)</div>
+    
+    <div class="viewport-test" style="width: 768px; height: 600px;">
+      <div class="viewport-label">Question Page - 768px</div>
+      <iframe id="tablet-question" src="index.html" width="768" height="600"></iframe>
+    </div>
+    
+    <div class="viewport-test" style="width: 768px; height: 600px;">
+      <div class="viewport-label">Success Page - 768px</div>
+      <iframe id="tablet-success" src="success.html" width="768" height="600"></iframe>
+    </div>
+    
+    <div id="tablet-results"></div>
+  </div>
+
+  <!-- Desktop Tests (1024px) -->
+  <div class="test-container" id="desktop-container">
+    <div class="test-header">Desktop Viewport (1024px)</div>
+    
+    <div class="viewport-test" style="width: 1024px; height: 600px;">
+      <div class="viewport-label">Question Page - 1024px</div>
+      <iframe id="desktop-question" src="index.html" width="1024" height="600"></iframe>
+    </div>
+    
+    <div class="viewport-test" style="width: 1024px; height: 600px;">
+      <div class="viewport-label">Success Page - 1024px</div>
+      <iframe id="desktop-success" src="success.html" width="1024" height="600"></iframe>
+    </div>
+    
+    <div id="desktop-results"></div>
+  </div>
+
+  <script>
+    const testResults = {
+      mobile: [],
+      tablet: [],
+      desktop: []
+    };
+
+    function runAllTests() {
+      console.log('Starting responsive design tests...');
+      
+      // Wait for iframes to load
+      setTimeout(() => {
+        testMobileViewport();
+        testTabletViewport();
+        testDesktopViewport();
+        displaySummary();
+      }, 2000);
+    }
+
+    function testMobileViewport() {
+      console.log('Testing mobile viewport (320px)...');
+      const results = [];
+      
+      // Test Question Page
+      const questionFrame = document.getElementById('mobile-question');
+      const questionDoc = questionFrame.contentDocument || questionFrame.contentWindow.document;
+      
+      // Test 1: Image scales appropriately
+      const image = questionDoc.querySelector('.valentine-image');
+      if (image) {
+        const imageWidth = image.offsetWidth;
+        const maxWidth = parseInt(window.getComputedStyle(image).maxWidth);
+        const pass = imageWidth <= 280 && imageWidth > 0;
+        results.push({
+          test: 'Image scales for mobile (max 280px)',
+          pass: pass,
+          details: `Image width: ${imageWidth}px, Max width: ${maxWidth}px`
+        });
+      }
+      
+      // Test 2: Buttons are accessible
+      const yesBtn = questionDoc.querySelector('#yes-btn');
+      const noBtn = questionDoc.querySelector('#no-btn');
+      if (yesBtn && noBtn) {
+        const yesVisible = yesBtn.offsetWidth > 0 && yesBtn.offsetHeight > 0;
+        const noVisible = noBtn.offsetWidth > 0 && noBtn.offsetHeight > 0;
+        results.push({
+          test: 'Buttons remain accessible',
+          pass: yesVisible && noVisible,
+          details: `Yes button: ${yesVisible ? 'visible' : 'hidden'}, No button: ${noVisible ? 'visible' : 'hidden'}`
+        });
+      }
+      
+      // Test 3: Layout doesn't overflow
+      const container = questionDoc.querySelector('.container');
+      if (container) {
+        const bodyWidth = questionDoc.body.scrollWidth;
+        const viewportWidth = 320;
+        const pass = bodyWidth <= viewportWidth + 20; // Allow small margin
+        results.push({
+          test: 'No horizontal overflow',
+          pass: pass,
+          details: `Body width: ${bodyWidth}px, Viewport: ${viewportWidth}px`
+        });
+      }
+      
+      // Test Success Page
+      const successFrame = document.getElementById('mobile-success');
+      const successDoc = successFrame.contentDocument || successFrame.contentWindow.document;
+      
+      // Test 4: Celebration text is visible
+      const celebration = successDoc.querySelector('.celebration');
+      if (celebration) {
+        const fontSize = parseInt(window.getComputedStyle(celebration).fontSize);
+        const pass = fontSize >= 30 && fontSize <= 50; // Should be smaller on mobile
+        results.push({
+          test: 'Celebration text scales for mobile',
+          pass: pass,
+          details: `Font size: ${fontSize}px (expected 30-50px)`
+        });
+      }
+      
+      testResults.mobile = results;
+      displayResults('mobile', results);
+    }
+
+    function testTabletViewport() {
+      console.log('Testing tablet viewport (768px)...');
+      const results = [];
+      
+      // Test Question Page
+      const questionFrame = document.getElementById('tablet-question');
+      const questionDoc = questionFrame.contentDocument || questionFrame.contentWindow.document;
+      
+      // Test 1: Image scales appropriately
+      const image = questionDoc.querySelector('.valentine-image');
+      if (image) {
+        const imageWidth = image.offsetWidth;
+        const maxWidth = parseInt(window.getComputedStyle(image).maxWidth);
+        const pass = imageWidth <= 350 && imageWidth > 280;
+        results.push({
+          test: 'Image scales for tablet (max 350px)',
+          pass: pass,
+          details: `Image width: ${imageWidth}px, Max width: ${maxWidth}px`
+        });
+      }
+      
+      // Test 2: Buttons are functional
+      const yesBtn = questionDoc.querySelector('#yes-btn');
+      const noBtn = questionDoc.querySelector('#no-btn');
+      if (yesBtn && noBtn) {
+        const yesClickable = yesBtn.style.pointerEvents !== 'none';
+        const noClickable = noBtn.style.pointerEvents !== 'none';
+        results.push({
+          test: 'Buttons remain functional',
+          pass: yesClickable && noClickable,
+          details: 'Both buttons are clickable'
+        });
+      }
+      
+      // Test 3: Layout is centered
+      const container = questionDoc.querySelector('.container');
+      if (container) {
+        const display = window.getComputedStyle(container).display;
+        const alignItems = window.getComputedStyle(container).alignItems;
+        const pass = display === 'flex' && alignItems === 'center';
+        results.push({
+          test: 'Layout remains centered',
+          pass: pass,
+          details: `Display: ${display}, Align: ${alignItems}`
+        });
+      }
+      
+      // Test Success Page
+      const successFrame = document.getElementById('tablet-success');
+      const successDoc = successFrame.contentDocument || successFrame.contentWindow.document;
+      
+      // Test 4: Hearts container exists
+      const heartsContainer = successDoc.querySelector('#hearts-container');
+      if (heartsContainer) {
+        const pass = heartsContainer.offsetWidth > 0;
+        results.push({
+          test: 'Hearts container is present',
+          pass: pass,
+          details: `Container width: ${heartsContainer.offsetWidth}px`
+        });
+      }
+      
+      testResults.tablet = results;
+      displayResults('tablet', results);
+    }
+
+    function testDesktopViewport() {
+      console.log('Testing desktop viewport (1024px)...');
+      const results = [];
+      
+      // Test Question Page
+      const questionFrame = document.getElementById('desktop-question');
+      const questionDoc = questionFrame.contentDocument || questionFrame.contentWindow.document;
+      
+      // Test 1: Image scales appropriately
+      const image = questionDoc.querySelector('.valentine-image');
+      if (image) {
+        const imageWidth = image.offsetWidth;
+        const maxWidth = parseInt(window.getComputedStyle(image).maxWidth);
+        const pass = imageWidth <= 450 && imageWidth > 350;
+        results.push({
+          test: 'Image scales for desktop (max 450px)',
+          pass: pass,
+          details: `Image width: ${imageWidth}px, Max width: ${maxWidth}px`
+        });
+      }
+      
+      // Test 2: Question text is large
+      const question = questionDoc.querySelector('.question');
+      if (question) {
+        const fontSize = parseInt(window.getComputedStyle(question).fontSize);
+        const pass = fontSize >= 45; // Should be larger on desktop
+        results.push({
+          test: 'Question text scales for desktop',
+          pass: pass,
+          details: `Font size: ${fontSize}px (expected >= 45px)`
+        });
+      }
+      
+      // Test 3: Buttons are properly sized
+      const yesBtn = questionDoc.querySelector('#yes-btn');
+      if (yesBtn) {
+        const fontSize = parseInt(window.getComputedStyle(yesBtn).fontSize);
+        const pass = fontSize >= 20; // Larger buttons on desktop
+        results.push({
+          test: 'Buttons scale for desktop',
+          pass: pass,
+          details: `Button font size: ${fontSize}px (expected >= 20px)`
+        });
+      }
+      
+      // Test Success Page
+      const successFrame = document.getElementById('desktop-success');
+      const successDoc = successFrame.contentDocument || successFrame.contentWindow.document;
+      
+      // Test 4: Celebration text is large
+      const celebration = successDoc.querySelector('.celebration');
+      if (celebration) {
+        const fontSize = parseInt(window.getComputedStyle(celebration).fontSize);
+        const pass = fontSize >= 70; // Should be largest on desktop
+        results.push({
+          test: 'Celebration text scales for desktop',
+          pass: pass,
+          details: `Font size: ${fontSize}px (expected >= 70px)`
+        });
+      }
+      
+      testResults.desktop = results;
+      displayResults('desktop', results);
+    }
+
+    function displayResults(viewport, results) {
+      const container = document.getElementById(`${viewport}-results`);
+      let html = '<div class="test-details">';
+      
+      let passCount = 0;
+      results.forEach(result => {
+        if (result.pass) passCount++;
+        html += `
+          <div class="test-result ${result.pass ? 'pass' : 'fail'}">
+            ${result.pass ? '✓' : '✗'} ${result.test}
+            <div style="font-size: 12px; margin-top: 5px; opacity: 0.8;">${result.details}</div>
+          </div>
+        `;
+      });
+      
+      html += `</div>`;
+      html += `<div class="info" style="margin-top: 15px;">
+        <strong>Summary:</strong> ${passCount}/${results.length} tests passed
+      </div>`;
+      
+      container.innerHTML = html;
+    }
+
+    function displaySummary() {
+      const totalTests = testResults.mobile.length + testResults.tablet.length + testResults.desktop.length;
+      const totalPassed = 
+        testResults.mobile.filter(r => r.pass).length +
+        testResults.tablet.filter(r => r.pass).length +
+        testResults.desktop.filter(r => r.pass).length;
+      
+      console.log(`\n=== RESPONSIVE DESIGN TEST SUMMARY ===`);
+      console.log(`Total Tests: ${totalTests}`);
+      console.log(`Passed: ${totalPassed}`);
+      console.log(`Failed: ${totalTests - totalPassed}`);
+      console.log(`Success Rate: ${((totalPassed/totalTests)*100).toFixed(1)}%`);
+      
+      if (totalPassed === totalTests) {
+        console.log('\n✓ All responsive design tests passed!');
+      } else {
+        console.log('\n✗ Some tests failed. Review the results above.');
+      }
+    }
+
+    // Auto-run tests on load
+    window.addEventListener('load', () => {
+      console.log('Page loaded. Click "Run All Tests" to start testing.');
+    });
+  </script>
+</body>
+</html>

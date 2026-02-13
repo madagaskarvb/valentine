@@ -1,0 +1,262 @@
+/* Global Styles and CSS Custom Properties */
+:root {
+  --pink: #FFB6C1;
+  --red: #FF1493;
+  --white: #FFFFFF;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 3rem;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background: linear-gradient(135deg, var(--pink) 0%, var(--white) 50%, var(--red) 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Layout - Flexbox Centering */
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+/* Question Page Styles */
+.question {
+  font-size: 2.5rem;
+  color: var(--red);
+  margin-bottom: var(--spacing-md);
+  font-weight: bold;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Valentine Image */
+.valentine-image {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  margin-bottom: var(--spacing-md);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  object-fit: cover;
+}
+
+/* Button Container */
+.button-container {
+  position: relative;
+  display: flex;
+  gap: var(--spacing-md);
+  margin-top: var(--spacing-md);
+  min-height: 60px;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Base Button Styles */
+.btn {
+  padding: 1rem 2.5rem;
+  font-size: 1.25rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Yes Button */
+.yes-btn {
+  background-color: var(--red);
+  color: var(--white);
+  position: relative;
+}
+
+.yes-btn:hover {
+  background-color: #FF006E;
+  transform: scale(1.1);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* No Button */
+.no-btn {
+  background-color: var(--white);
+  color: var(--red);
+  position: fixed;
+  transition: left 0.3s ease, top 0.3s ease;
+  z-index: 10;
+}
+
+/* Success Page Styles */
+.celebration {
+  font-size: 4rem;
+  color: var(--red);
+  font-weight: bold;
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.2);
+  animation: pulse 1.5s ease-in-out infinite;
+  margin-bottom: var(--spacing-lg);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Hearts Container */
+#hearts-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Heart Styles */
+.heart {
+  position: absolute;
+  font-size: 2rem;
+  opacity: 0;
+  animation: float-up 4s ease-in-out forwards;
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100vh) translateX(var(--drift, 20px));
+  }
+}
+
+/* Responsive Design - Mobile (320px+) */
+@media (max-width: 767px) {
+  .question {
+    font-size: 1.75rem;
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .valentine-image {
+    max-width: 280px;
+    border-radius: 15px;
+  }
+
+  .button-container {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    align-items: center;
+    min-height: 120px;
+  }
+
+  .btn {
+    padding: 0.75rem 2rem;
+    font-size: 1rem;
+    width: 150px;
+  }
+
+  .celebration {
+    font-size: 2.5rem;
+  }
+
+  .heart {
+    font-size: 1.5rem;
+  }
+}
+
+/* Responsive Design - Small Mobile (320px) */
+@media (max-width: 374px) {
+  .container {
+    padding: var(--spacing-sm);
+  }
+
+  .question {
+    font-size: 1.5rem;
+  }
+
+  .valentine-image {
+    max-width: 240px;
+    border-radius: 12px;
+  }
+
+  .btn {
+    padding: 0.6rem 1.5rem;
+    font-size: 0.9rem;
+    width: 130px;
+  }
+
+  .celebration {
+    font-size: 2rem;
+  }
+}
+
+/* Responsive Design - Tablet (768px+) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .question {
+    font-size: 2.25rem;
+  }
+
+  .valentine-image {
+    max-width: 350px;
+    border-radius: 18px;
+  }
+
+  .btn {
+    padding: 0.9rem 2.25rem;
+    font-size: 1.15rem;
+  }
+
+  .celebration {
+    font-size: 3.5rem;
+  }
+
+  .heart {
+    font-size: 1.75rem;
+  }
+}
+
+/* Responsive Design - Desktop (1024px+) */
+@media (min-width: 1024px) {
+  .question {
+    font-size: 3rem;
+  }
+
+  .valentine-image {
+    max-width: 450px;
+    border-radius: 25px;
+  }
+
+  .btn {
+    padding: 1.1rem 3rem;
+    font-size: 1.35rem;
+  }
+
+  .celebration {
+    font-size: 5rem;
+  }
+
+  .heart {
+    font-size: 2.5rem;
+  }
+}
+
+/* Image Error Handling */
+.valentine-image.image-error {
+  display: none;
+}

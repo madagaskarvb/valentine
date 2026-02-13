@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heart Animation Test</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #FFB6C1 0%, #FFFFFF 50%, #FF1493 100%);
+    }
+    .test-info {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      z-index: 1000;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-info">
+    <strong>Heart Animation Test</strong><br>
+    ✓ Vertical movement (bottom to top)<br>
+    ✓ Opacity fade (1 to 0)<br>
+    ✓ Horizontal drift (random)<br>
+    ✓ Smooth ease-in-out timing<br>
+    ✓ 4-second duration
+  </div>
+  <div id="hearts-container"></div>
+  <script>
+    // Create a few test hearts to verify animation
+    function createTestHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '❤️';
+      
+      const size = Math.random() * 1.5 + 1.5;
+      heart.style.fontSize = `${size}rem`;
+      
+      const colors = ['#FFB6C1', '#FF1493', '#FFFFFF'];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      heart.style.color = color;
+      
+      const startX = Math.random() * 100;
+      heart.style.left = `${startX}%`;
+      heart.style.bottom = '0';
+      
+      const drift = (Math.random() - 0.5) * 100;
+      heart.style.setProperty('--drift', `${drift}px`);
+      
+      return heart;
+    }
+    
+    const container = document.getElementById('hearts-container');
+    
+    // Create initial hearts
+    for (let i = 0; i < 10; i++) {
+      setTimeout(() => {
+        const heart = createTestHeart();
+        container.appendChild(heart);
+        
+        setTimeout(() => {
+          if (heart.parentNode) {
+            heart.parentNode.removeChild(heart);
+          }
+        }, 4000);
+      }, i * 200);
+    }
+    
+    // Continue creating hearts
+    setInterval(() => {
+      const heart = createTestHeart();
+      container.appendChild(heart);
+      
+      setTimeout(() => {
+        if (heart.parentNode) {
+          heart.parentNode.removeChild(heart);
+        }
+      }, 4000);
+    }, 400);
+  </script>
+</body>
+</html>
